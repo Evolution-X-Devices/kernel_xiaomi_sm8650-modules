@@ -515,6 +515,7 @@ struct fts_ts_data {
 	bool gesture_cmd_delay;
 	int current_fps;
 	int report_rate_status;
+	int thp_report_rate;
 	void *notifier_cookie;
 	struct delayed_work panel_notifier_register_work;
 	bool enable_touch_raw;
