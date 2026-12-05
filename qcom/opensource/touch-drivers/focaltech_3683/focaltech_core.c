@@ -2984,7 +2984,10 @@ static void fts_set_cur_value(int mode_input, int *value_input)
 	}
 	if(mode == DATA_MODE_73) {
 		fts_data->report_rate_status = value;
-		FTS_INFO("ic report rate skip write");
+		fts_data->thp_report_rate = value;
+		ret = fts_thp_ic_write_interfaces(SET_REPORT_RATE_TYPE, &fts_data->thp_report_rate, 2);
+		if (ret < 0)
+			FTS_ERROR("Failed to switch Report_Rate to %d Hz", value);
 		return;
 	}
 	if (mode == DATA_MODE_63) {
@@ -3176,6 +3179,11 @@ static void fts_game_mode_update(long mode_update_flag, int mode_value[DATA_MODE
 		ret = fts_thp_ic_write_interfaces(SET_GAME_MODE_EN_TYPE, &temp_value, 1);
 		if (ret < 0) {
 			FTS_ERROR("failed to send game mode: %d, addr:%d, ret=%d", temp_value, SET_GAME_MODE_EN_TYPE, ret);
+		}
+		if (fts_data->thp_report_rate > 0) {
+			ret = fts_thp_ic_write_interfaces(SET_REPORT_RATE_TYPE, &fts_data->thp_report_rate, 2);
+			if (ret < 0)
+				FTS_ERROR("Failed to switch Report_Rate to %d Hz", fts_data->thp_report_rate);
 		}
 		mutex_unlock(&fts_data->cmd_update_mutex);
 		pm_relax(fts_data->dev);
