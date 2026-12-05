@@ -232,6 +232,26 @@ CREATE_ATTR(gesture_double_tap_state, {
 		return count;
 	});
 
+/* THP_FORCE_H_Report_Rate in the touch host processing HAL */
+#define THP_FORCE_H_REPORT_RATE_MODE (DATA_MODE_1000 + 116)
+static int bump_sample_rate_enabled;
+CREATE_ATTR(bump_sample_rate, {
+		return snprintf(buf, PAGE_SIZE, "%d\n", bump_sample_rate_enabled);
+	},
+	{
+		int input;
+
+		if (kstrtoint(buf, 10, &input))
+			return -EINVAL;
+
+		bump_sample_rate_enabled = !!input;
+		add_common_data_to_buf(TOUCH_ID, SET_CUR_VALUE,
+				(enum common_data_mode)THP_FORCE_H_REPORT_RATE_MODE, 1,
+				&bump_sample_rate_enabled);
+
+		return count;
+	});
+
 #ifdef TOUCH_STYLUS_SUPPORT
 CREATE_ATTR(pen_connect_strategy, {
 		return snprintf(buf, PAGE_SIZE, "%d\n", stylus_connect_status_value);
@@ -747,6 +767,7 @@ static struct attribute *touch_attr_group[] = {
 #endif
 	&dev_attr_gesture_double_tap_enabled.attr,
 	&dev_attr_gesture_double_tap_state.attr,
+	&dev_attr_bump_sample_rate.attr,
 	&dev_attr_panel_vendor.attr,
 	&dev_attr_panel_color.attr,
 	&dev_attr_panel_display.attr,
