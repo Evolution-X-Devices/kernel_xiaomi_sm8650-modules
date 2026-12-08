@@ -99,8 +99,8 @@ ifneq (, $(filter $(word 2,$(subst _, ,$(TARGET_PRODUCT))), manet))
 	CDEFINES += -DCONFIG_TARGET_PRODUCT_MANET
 endif
 
-ifneq (, $(filter $(word 2,$(subst _, ,$(TARGET_PRODUCT))), aurora)$(filter aurora,$(TARGET_PRODUCT))$(filter y,$(CONFIG_TARGET_PRODUCT_AURORA)))
-       CDEFINES += -DCONFIG_TARGET_PRODUCT_AURORA
+ifneq (, $(filter $(word 2,$(subst _, ,$(TARGET_PRODUCT))), aurore)$(filter aurore,$(TARGET_PRODUCT))$(filter y,$(CONFIG_TARGET_PRODUCT_AURORE)))
+       CDEFINES += -DCONFIG_TARGET_PRODUCT_AURORE
 endif
 
 

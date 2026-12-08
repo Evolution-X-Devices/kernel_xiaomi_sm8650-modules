@@ -2581,7 +2581,7 @@ int cs35l43_wm_adsp_load_coeff(struct wm_adsp *dsp)
 	struct regmap *regmap = dsp->regmap;
 	struct wmfw_coeff_hdr *hdr;
 	struct wmfw_coeff_item *blk;
-#if defined(CONFIG_TARGET_PRODUCT_AURORA)
+#if defined(CONFIG_TARGET_PRODUCT_AURORE)
 	uint32_t hw_id_value = 0;
 	uint32_t hw_version_platform = 0;
         uint32_t hw_country_ver = 0;
@@ -2593,7 +2593,7 @@ int cs35l43_wm_adsp_load_coeff(struct wm_adsp *dsp)
 	int ret, pos, blocks, type, offset, reg;
 	char *file;
 	struct wm_adsp_buf *buf;
-#if defined(CONFIG_TARGET_PRODUCT_AURORA)
+#if defined(CONFIG_TARGET_PRODUCT_AURORE)
 	hw_id_value = get_hw_id_value();
 	hw_version_platform = get_hw_version_platform();
         hw_country_ver = get_hw_country_version();
@@ -2602,7 +2602,7 @@ int cs35l43_wm_adsp_load_coeff(struct wm_adsp *dsp)
 	file = kzalloc(PAGE_SIZE, GFP_KERNEL);
 	if (file == NULL)
 		return -ENOMEM;
-#if defined(CONFIG_TARGET_PRODUCT_AURORA)
+#if defined(CONFIG_TARGET_PRODUCT_AURORE)
 	adsp_info(dsp, "aurora device pa bin\n");
 	if( ((uint32_t)CountryCN == hw_country_ver) && !((hw_id_value == 0x1) || (hw_id_value == 0x10000) || (hw_id_value == 0x10001))){
 		if (dsp->tuning_has_prefix || dsp->component->name_prefix)
