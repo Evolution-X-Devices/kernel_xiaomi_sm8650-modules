@@ -50,6 +50,8 @@ static DEFINE_MUTEX(g_cali_lock);
 
 #ifndef AW_AUDIOREACH_PLATFORM
 #define AW_CALI_STORE_EXAMPLE
+#else
+#define AW_PERSIST_CALI_FILE "/mnt/vendor/persist/audio/aw_calr.bin"
 #endif
 
 #ifdef AW_CALI_STORE_EXAMPLE
@@ -206,6 +208,28 @@ int aw882xx_cali_read_re_from_nvram(int32_t *cali_re, int32_t channel) {
   }
   return aw_cali_get_read_cali_re(cali_re, channel);
 #else
+  struct file *fp;
+  loff_t pos = sizeof(int32_t) * channel;
+  int32_t re = 0;
+  ssize_t len;
+
+  if (channel < 0 || channel >= AW_DEV_CH_MAX)
+    return -EINVAL;
+
+  fp = filp_open(AW_PERSIST_CALI_FILE, O_RDONLY, 0);
+  if (IS_ERR(fp)) {
+    aw_pr_err("channel:%d open %s failed, error=%ld", channel,
+              AW_PERSIST_CALI_FILE, PTR_ERR(fp));
+    return -EINVAL;
+  }
+
+  len = kernel_read(fp, &re, sizeof(re), &pos);
+  filp_close(fp, NULL);
+  if (len != sizeof(re))
+    return -EINVAL;
+
+  *cali_re = le32_to_cpu(re);
+  aw_pr_info("channel:%d cali_re: %d", channel, *cali_re);
   return 0;
 #endif
 }
