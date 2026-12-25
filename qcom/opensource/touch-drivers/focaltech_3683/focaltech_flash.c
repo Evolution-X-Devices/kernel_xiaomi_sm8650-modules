@@ -2094,7 +2094,7 @@ static void fts_fwupg_work(struct work_struct *work)
     /*init hardware_param/hardware_operation for right data*/
     fts_init_xiaomi_touchfeature_v3(fts_data);
     /*open report_switch*/
-    fts_enable_touch_raw(1);
+    fts_apply_raw_mode();
 }
 
 int fts_fwupg_init(struct fts_ts_data *ts_data)
